@@ -1,0 +1,27 @@
+I ran into an issue restoring the renv environment for the mammo-risk-prediction project. renv::restore() failed with:
+
+Failed to parse 'renv.lock':
+lexical error: invalid bytes in UTF8 string
+
+
+Investigation showed that renv.lock was mostly UTF-8, but contained a number of package metadata entries with non-UTF8 characters embedded (for example, author names such as "Kirill Müller" were stored using a Latin-1 byte 0xFC rather than UTF-8 0xC3 0xBC). This caused renv to fail while parsing the lockfile.
+
+The fix was to convert the lockfile contents from Latin-1 to UTF-8 and rewrite the file:
+
+
+raw_lines <- readLines("renv.lock",
+warn = FALSE,
+encoding = "latin1")
+ 
+fixed_lines <- iconv(raw_lines,
+from = "latin1",
+to = "UTF-8")
+ 
+writeLines(fixed_lines,
+"renv.lock",
+useBytes = TRUE)
+ 
+
+After conversion, the problematic entries were correctly encoded (e.g. "Müller" became UTF-8 encoded with bytes C3 BC), and renv::restore() was able to proceed normally.
+
+One additional note: the lockfile specifies R 4.6.2, while my local installation is R 4.5.0.
