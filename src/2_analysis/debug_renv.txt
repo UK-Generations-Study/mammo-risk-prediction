@@ -1,0 +1,12 @@
+WORKING DIRECTORY:
+[1] "C:/Users/mejones/GitHub/mammo-risk-prediction/src/2_analysis"
+
+LIBPATHS AFTER RENV ACTIVATION:
+[1] "C:/Users/mejones/GitHub/mammo-risk-prediction/renv/library/windows/R-4.6/x86_64-w64-mingw32"    
+[2] "C:/Users/mejones/AppData/Local/R/cache/R/renv/sandbox/windows/R-4.6/x86_64-w64-mingw32/d95bc20a"
+
+GGPLOT2 INSTALLED?
+[1] TRUE
+
+TRYING REQUIRENAMESPACE:
+[1] TRUE

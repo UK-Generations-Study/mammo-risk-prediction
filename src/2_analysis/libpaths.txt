@@ -1,0 +1,2 @@
+[1] "C:/Users/mejones/GitHub/mammo-risk-prediction/src/2_analysis/renv/library/windows/R-4.6/x86_64-w64-mingw32"
+[2] "C:/Users/mejones/AppData/Local/R/cache/R/renv/sandbox/windows/R-4.6/x86_64-w64-mingw32/d95bc20a"           

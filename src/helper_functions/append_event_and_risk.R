@@ -80,7 +80,7 @@ append_risk_scores <- function(data, eligible_dicom_uids, years, return_data=F) 
       mutate(TCode = gsub("([A-Za-z\\d]+)(\t0)", '\\1', TCode, perl=T)) %>%
       dplyr::select(TCode, mirai_score_5y)
   }
-  risk_mirai <- load_mirai_score("../../../output/risk_scores/mirai_scores.csv", years)
+  risk_mirai <- load_mirai_score("//rds/data/DGE/DUDGE/INCANEPI/Generations/Projects/mammo_risk_prediction/projects/case_control/output/risk_scores/mirai_scores.csv", years)
   data <- data |>
     merge(risk_mirai, by='TCode')
   
