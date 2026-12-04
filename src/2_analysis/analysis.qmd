@@ -874,8 +874,8 @@ table.one <-
 gtsummary::as_kable(table.one, format = "pipe")
 
 # DOCX
-#gt::gtsave(gtsummary::as_gt(table.one), filename = "../../results/tables/table_1.docx")
-gt::gtsave(gtsummary::as_gt(table.one), filename = "/results/tables/table_1.docx")
+ gt::gtsave(gtsummary::as_gt(table.one), filename = "../../results/tables/table_1.docx")
+# gt::gtsave(gtsummary::as_gt(table.one), filename = "/results/tables/table_1.docx")
 
 ```
 
@@ -1018,7 +1018,7 @@ table2_combined <- table2_combined |>
   
 knitr::kable(table2_combined, format = "pipe")
 
-#gtsave(gt(table2_combined), "../../results/tables/table_2.docx")
+gtsave(gt(table2_combined), "../../results/tables/table_2.docx")
 gtsave(gt(table2_combined), "/results/tables/table_2.docx")
 
 ```
@@ -1132,8 +1132,8 @@ gtsave(supp_table1 |>
   tab_spanner(
     label = md("*Multivariable*"),
     columns = c("beta_2", "p_value_2")
-#  ), "../../results/tables/supp_table_1.docx")
-  ), "/results/tables/supp_table_1.docx")
+  ), "../../results/tables/supp_table_1.docx")
+#  ), "/results/tables/supp_table_1.docx")
 
 ```
 
@@ -1233,8 +1233,8 @@ for(years in 1:5){
 supp_table3_gt <- supp_table3 |>
   pivot_wider(names_from = score, values_from = AUC)
 
-# gtsave(gt(supp_table3_gt), "../../results/tables/supp_table_2.docx")
-gtsave(gt(supp_table3_gt), "/results/tables/supp_table_2.docx")
+gtsave(gt(supp_table3_gt), "../../results/tables/supp_table_2.docx")
+#gtsave(gt(supp_table3_gt), "/results/tables/supp_table_2.docx")
 
 
 ```
@@ -1284,8 +1284,8 @@ supp_table_2 <- scores_and_rf_data$output |>
 gtsummary::as_kable(supp_table_2, format = "pipe")
 
 # DOCX
-#gt::gtsave(gtsummary::as_gt(supp_table_2), filename = "../../results/tables/supp_table_3.docx")
-gt::gtsave(gtsummary::as_gt(supp_table_2), filename = "/results/tables/supp_table_3.docx")
+gt::gtsave(gtsummary::as_gt(supp_table_2), filename = "../../results/tables/supp_table_3.docx")
+# gt::gtsave(gtsummary::as_gt(supp_table_2), filename = "/results/tables/supp_table_3.docx")
 # PNG (for README.md purposes)
 
 ```
